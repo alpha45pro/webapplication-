@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Queens Of Change Foundation | Empowering Future Leaders</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "rgb(var(--background) / <alpha-value>)",
+                        "surface": "rgb(var(--surface) / <alpha-value>)",
+                        "on-surface": "rgb(var(--on-surface) / <alpha-value>)",
+                        "on-surface-variant": "rgb(var(--on-surface-variant) / <alpha-value>)",
+                        "primary": "rgb(var(--primary) / <alpha-value>)",
+                        "on-primary": "rgb(var(--on-primary) / <alpha-value>)",
+                        "secondary-container": "rgb(var(--secondary-container) / <alpha-value>)",
+                        "on-secondary-fixed": "rgb(var(--on-secondary-fixed) / <alpha-value>)",
+                        "surface-container-low": "rgb(var(--surface-container-low) / <alpha-value>)",
+                        "tertiary": "rgb(var(--tertiary) / <alpha-value>)",
+                        "on-tertiary": "rgb(var(--on-tertiary) / <alpha-value>)",
+                        "secondary-fixed": "rgb(var(--secondary-fixed) / <alpha-value>)",
+                        "secondary": "rgb(var(--secondary) / <alpha-value>)",
+                        "outline": "rgb(var(--outline) / <alpha-value>)"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "section-padding": "80px",
+                        "unit": "8px",
+                        "margin-desktop": "40px",
+                        "stack-lg": "32px",
+                        "container-max": "1280px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "headline-xl": ["Libre Caslon Text"],
+                        "headline-md": ["Libre Caslon Text"],
+                        "headline-xl-mobile": ["Libre Caslon Text"],
+                        "label-bold": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Libre Caslon Text"],
+                        "label-md": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-xl-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "label-bold": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        /* Dark/Light Theme CSS variables */
+        :root {
+            --background: 252 249 248;
+            --surface: 252 249 248;
+            --on-surface: 28 27 27;
+            --on-surface-variant: 75 68 81;
+            --primary: 51 0 96;
+            --on-primary: 255 255 255;
+            --secondary-container: 254 214 91;
+            --on-secondary-fixed: 36 26 0;
+            --surface-container-low: 246 243 242;
+            --tertiary: 33 33 39;
+            --on-tertiary: 255 255 255;
+            --secondary-fixed: 255 224 136;
+            --secondary: 115 92 0;
+            --outline: 124 116 130;
+        }
+
+        .dark {
+            --background: 13 11 17;
+            --surface: 19 17 24;
+            --on-surface: 244 240 246;
+            --on-surface-variant: 181 172 185;
+            --primary: 213 179 255;
+            --on-primary: 27 0 58;
+            --secondary-container: 255 212 63;
+            --on-secondary-fixed: 42 31 0;
+            --surface-container-low: 25 22 32;
+            --tertiary: 20 17 26;
+            --on-tertiary: 230 224 234;
+            --secondary-fixed: 233 195 73;
+            --secondary: 251 191 36;
+            --outline: 75 68 81;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .soft-glow-shadow {
+            box-shadow: 0 10px 30px -10px rgba(51, 0, 96, 0.12);
+        }
+
+        .hover-lift {
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-4px);
+        }
+
+        /* Uiverse.io Minecraft Torch Dark Mode Widget Styles */
+        .torch-toggle input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+            height: 0;
+            width: 0;
+        }
+
+        .torch-toggle {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            cursor: pointer;
+            user-select: none;
+            width: 60px;
+            height: 60px;
+            transform: scale(0.32);
+            transform-origin: center;
+        }
+
+        .simple-text {
+            position: absolute;
+            bottom: -48px;
+            width: 140px;
+            text-align: center;
+            color: rgb(var(--on-surface-variant));
+            font-size: 14pt;
+            font-weight: 800;
+            font-family: monospace;
+            white-space: nowrap;
+            transition: color 0.3s ease;
+        }
+
+        .torch {
+            display: flex;
+            justify-content: center;
+            height: 150px;
+        }
+
+        .head,
+        .stick {
+            position: absolute;
+            width: 30px;
+            transform-style: preserve-3d;
+            transform: rotateX(-30deg) rotateY(45deg);
+        }
+
+        .stick {
+            position: relative;
+            height: 120px;
+        }
+
+        .face {
+            position: absolute;
+            transform-style: preserve-3d;
+            width: 30px;
+            height: 30px;
+            display: grid;
+            grid-template-columns: 50% 50%;
+            grid-template-rows: 50% 50%;
+            background-color: #000000;
+        }
+
+        .top {
+            transform: rotateX(90deg) translateZ(15px);
+        }
+
+        .left {
+            transform: rotateY(-90deg) translateZ(15px);
+        }
+
+        .right {
+            transform: rotateY(0deg) translateZ(15px);
+        }
+
+        .top div,
+        .left div,
+        .right div {
+            width: 102%;
+            height: 102%;
+        }
+
+        .top div:nth-child(1),
+        .left div:nth-child(3),
+        .right div:nth-child(3) {
+            background-color: #ffff9760;
+        }
+
+        .top div:nth-child(2),
+        .left div:nth-child(1),
+        .right div:nth-child(1) {
+            background-color: #ffd80060;
+        }
+
+        .top div:nth-child(3),
+        .left div:nth-child(4),
+        .right div:nth-child(4) {
+            background-color: #ffffff60;
+        }
+
+        .top div:nth-child(4),
+        .left div:nth-child(2),
+        .right div:nth-child(2) {
+            background-color: #ff8f0060;
+        }
+
+        .side {
+            position: absolute;
+            width: 30px;
+            height: 120px;
+            display: grid;
+            grid-template-columns: 50% 50%;
+            grid-template-rows: repeat(8, 12.5%);
+            cursor: pointer;
+            translate: 0 12px;
+        }
+
+        .side-left {
+            transform: rotateY(-90deg) translateZ(15px) translateY(8px);
+        }
+
+        .side-right {
+            transform: rotateY(0deg) translateZ(15px) translateY(8px);
+        }
+
+        .side-left div,
+        .side-right div {
+            width: 103%;
+            height: 103%;
+        }
+
+        .side div:nth-child(1) {
+            background-color: #443622;
+        }
+
+        .side div:nth-child(2) {
+            background-color: #2e2517;
+        }
+
+        .side div:nth-child(3),
+        .side div:nth-child(5) {
+            background-color: #4b3b23;
+        }
+
+        .side div:nth-child(4),
+        .side div:nth-child(10) {
+            background-color: #251e12;
+        }
+
+        .side div:nth-child(6) {
+            background-color: #292115;
+        }
+
+        .side div:nth-child(7) {
+            background-color: #4b3c26;
+        }
+
+        .side div:nth-child(8) {
+            background-color: #292115;
+        }
+
+        .side div:nth-child(9) {
+            background-color: #4b3a21;
+        }
+
+        .side div:nth-child(11),
+        .side div:nth-child(15) {
+            background-color: #3d311d;
+        }
+
+        .side div:nth-child(12) {
+            background-color: #2c2315;
+        }
+
+        .side div:nth-child(13) {
+            background-color: #493a22;
+        }
+
+        .side div:nth-child(14) {
+            background-color: #2b2114;
+        }
+
+        .side div:nth-child(16) {
+            background-color: #271e10;
+        }
+
+        .torch-toggle input:checked ~ .torch .face {
+            filter: drop-shadow(0px 0px 2px rgb(255, 255, 255))
+                drop-shadow(0px 0px 10px rgba(255, 237, 156, 0.7))
+                drop-shadow(0px 0px 25px rgba(255, 227, 101, 0.4));
+        }
+
+        .torch-toggle input:checked ~ .torch .top div:nth-child(1),
+        .torch-toggle input:checked ~ .torch .left div:nth-child(3),
+        .torch-toggle input:checked ~ .torch .right div:nth-child(3) {
+            background-color: #ffff97;
+        }
+
+        .torch-toggle input:checked ~ .torch .top div:nth-child(2),
+        .torch-toggle input:checked ~ .torch .left div:nth-child(1),
+        .torch-toggle input:checked ~ .torch .right div:nth-child(1) {
+            background-color: #ffd800;
+        }
+
+        .torch-toggle input:checked ~ .torch .top div:nth-child(3),
+        .torch-toggle input:checked ~ .torch .left div:nth-child(4),
+        .torch-toggle input:checked ~ .torch .right div:nth-child(4) {
+            background-color: #ffffff;
+        }
+
+        .torch-toggle input:checked ~ .torch .top div:nth-child(4),
+        .torch-toggle input:checked ~ .torch .left div:nth-child(2),
+        .torch-toggle input:checked ~ .torch .right div:nth-child(2) {
+            background-color: #ff8f00;
+        }
+
+        .torch-toggle input:checked ~ .torch .side div:nth-child(1) {
+            background-color: #7c623e;
+        }
+
+        .torch-toggle input:checked ~ .torch .side div:nth-child(2) {
+            background-color: #4c3d26;
+        }
+
+        .torch-toggle input:checked ~ .torch .side div:nth-child(3),
+        .torch-toggle input:checked ~ .torch .side div:nth-child(5) {
+            background-color: #937344;
+        }
+
+        .torch-toggle input:checked ~ .torch .side div:nth-child(4),
+        .torch-toggle input:checked ~ .torch .side div:nth-child(10) {
+            background-color: #3c2f1c;
+        }
+
+        .torch-toggle input:checked ~ .torch .side div:nth-child(6) {
+            background-color: #423522;
+        }
+
+        .torch-toggle input:checked ~ .torch .side div:nth-child(7) {
+            background-color: #9f7f50;
+        }
+
+        .torch-toggle input:checked ~ .torch .side div:nth-child(8) {
+            background-color: #403320;
+        }
+
+        .torch-toggle input:checked ~ .torch .side div:nth-child(9) {
+            background-color: #977748;
+        }
+
+        .torch-toggle input:checked ~ .torch .side div:nth-child(11),
+        .torch-toggle input:checked ~ .torch .side div:nth-child(15) {
+            background-color: #675231;
+        }
+
+        .torch-toggle input:checked ~ .torch .side div:nth-child(12) {
+            background-color: #3d301d;
+        }
+
+        .torch-toggle input:checked ~ .torch .side div:nth-child(13) {
+            background-color: #987849;
+        }
+
+        .torch-toggle input:checked ~ .torch .side div:nth-child(14) {
+            background-color: #3b2e1b;
+        }
+
+        .torch-toggle input:checked ~ .torch .side div:nth-child(16) {
+            background-color: #372a17;
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-surface selection:bg-primary-fixed selection:text-on-primary-fixed">
+    <!-- Header / Navigation -->
+    <header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-md shadow-sm shadow-primary/5 h-20">
+        <div class="max-w-container-max mx-auto px-margin-desktop flex items-center justify-between h-full">
+            <a class="font-headline-md text-headline-md font-bold text-primary" href="#">Queens Of Change</a>
+            <nav class="hidden md:flex items-center gap-stack-lg">
+                <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200"
+                    href="#programs">Programs</a>
+                <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200"
+                    href="#about">About</a>
+                <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200"
+                    href="#impact">Impact</a>
+                <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200"
+                    href="#mentors">Mentors</a>
+            </nav>
+            <div class="flex items-center gap-6">
+                <!-- Minecraft-style 3D Torch Dark Mode Toggle Widget -->
+                <div class="relative w-16 h-12 flex items-center justify-center z-50">
+                    <label class="torch-toggle" aria-label="Toggle Dark Mode">
+                        <div class="simple-text">Light Mode</div>
+                        <input type="checkbox" id="dark-mode-toggle" />
+                        <div class="torch">
+                            <div class="head">
+                                <div class="face top">
+                                    <div></div>
+                                    <div></div>
+                                    <div></div>
+                                    <div></div>
+                                </div>
+                                <div class="face left">
+                                    <div></div>
+                                    <div></div>
+                                    <div></div>
+                                    <div></div>
+                                </div>
+                                <div class="face right">
+                                    <div></div>
+                                    <div></div>
+                                    <div></div>
+                                    <div></div>
+                                </div>
+                            </div>
+                            <div class="stick">
+                                <div class="side side-left">
+                                    <div></div><div></div><div></div><div></div>
+                                    <div></div><div></div><div></div><div></div>
+                                    <div></div><div></div><div></div><div></div>
+                                    <div></div><div></div><div></div><div></div>
+                                </div>
+                                <div class="side side-right">
+                                    <div></div><div></div><div></div><div></div>
+                                    <div></div><div></div><div></div><div></div>
+                                    <div></div><div></div><div></div><div></div>
+                                    <div></div><div></div><div></div><div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </label>
+                </div>
+                <button
+                    class="bg-secondary-container text-on-secondary-fixed font-label-bold text-label-bold px-8 py-3 rounded-full hover-lift transition-all active:scale-95">
+                    Volunteer
+                </button>
+            </div>
+        </div>
+    </header>
+    <!-- Hero Section -->
+    <section
+        class="pt-32 pb-section-padding px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center">
+            <div class="lg:col-span-5 reveal active">
+                <span
+                    class="inline-block px-4 py-1.5 rounded-full bg-primary/5 text-primary font-label-bold text-label-md mb-stack-md uppercase tracking-widest">A
+                    Legacy of Excellence</span>
+                <h1 class="font-headline-xl text-headline-xl mb-stack-md text-primary">Queens Of Change Foundation</h1>
+                <p class="font-body-lg text-body-lg text-on-surface-variant mb-stack-lg leading-relaxed">
+                    Empowering the Next Generation of Leaders. We bridge the gap between academic potential and
+                    professional mastery through elite mentorship and real-world opportunities.
+                </p>
+                <div class="flex flex-wrap gap-stack-md">
+                    <button
+                        class="bg-secondary-container text-on-secondary-fixed font-label-bold text-label-bold px-10 py-4 rounded-full soft-glow-shadow hover-lift active:scale-95 transition-all">
+                        Begin Your Journey
+                    </button>
+                    <button
+                        class="border-[1.5px] border-primary text-primary font-label-bold text-label-bold px-10 py-4 rounded-full hover:bg-primary/5 transition-all active:scale-95">
+                        Our Programs
+                    </button>
+                </div>
+            </div>
+            <div class="lg:col-span-7 relative reveal active">
+                <div class="aspect-[4/3] rounded-xl overflow-hidden soft-glow-shadow">
+                    <img alt="A group of diverse, professional students collaborating in a modern, light-filled university workspace, representing the Queens of Change community"
+                        class="w-full h-full object-cover"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvkDnooiNrg-TcotLp4-919GVU5zYBXSImu5UoW0Nbt1JSBqxcuqhpBeo5BCK4oTQO4Di7ZJw6mHDEstKmU0OFU2UyQZi2lTCcl5QBUPUK5OJ6W-imuQkwAERkcPZmKjKFsoT5kDG0qxmaBFrZrAH5E7vIoE69Na1XQjm1fUgAEWRejEk3whPg-5yYm3CuTLTXbdWm2ZV9wPCVipxMoHvyXXgAZQdoVNtur9XP4_wNxSOeai-juWzAfktatSTChKAkY2kBqxyiP7A" />
+                </div>
+                <!-- Decorative Elements -->
+                <div class="absolute -bottom-8 -right-8 w-48 h-48 bg-primary/5 rounded-full -z-10 blur-2xl"></div>
+                <div class="absolute -top-8 -left-8 w-32 h-32 bg-secondary-fixed/20 rounded-full -z-10 blur-2xl"></div>
+            </div>
+        </div>
+    </section>
+    <!-- About Section -->
+    <section class="py-section-padding bg-surface-container-low overflow-hidden" id="about">
+        <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-section-padding items-center">
+                <div class="reveal">
+                    <div class="w-20 h-1 bg-primary mb-stack-lg"></div>
+                    <h2 class="font-headline-lg text-headline-lg text-primary mb-stack-lg">Our Story</h2>
+                    <div class="space-y-stack-md font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                        <p>Founded on the principle that leadership is a craft to be nurtured, Queens Of Change
+                            Foundation provides a sanctuary for students and beginners to cultivate their potential.</p>
+                        <p>We believe that institutional prestige should be accessible. Our ecosystem connects aspiring
+                            female leaders with established pioneers, creating a multi-generational bridge of wisdom,
+                            skill, and shared ambition.</p>
+                    </div>
+                    <div class="mt-stack-lg grid grid-cols-2 gap-stack-lg">
+                        <div>
+                            <p class="font-headline-md text-headline-md text-primary">500+</p>
+                            <p class="font-label-md text-label-md text-outline">Mentors Active</p>
+                        </div>
+                        <div>
+                            <p class="font-headline-md text-headline-md text-primary">2.5k</p>
+                            <p class="font-label-md text-label-md text-outline">Success Stories</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-stack-md reveal">
+                    <div class="space-y-stack-md pt-12">
+                        <div class="aspect-[3/4] bg-surface rounded-xl overflow-hidden soft-glow-shadow">
+                            <img class="w-full h-full object-cover"
+                                data-alt="A focused young woman professional working on a high-end laptop in a minimalist architectural office setting with warm ambient lighting and soft purple accents"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6cCDexgcrgymc43OeIzsMwOvNJRUHHBBusSMHOY42d6syqe3TtGdlDNM5Ok_l_PeaTjt5X-6VOREXmL7h-p0HikHQG-9YU_jZMMwu7odWij7WB_H7Mf2rgV-GmF7QdcOqsZmw1z1PKz6-RkRWJ6vnNT4Wg8DnK8GB_jfSlb4WtDQG0_ZqhC7RxQjP3aju8wTFxCp6se9RRfUhfSWDTnf0X-PTUHutxE2ksvnNUg3B1yZxC0xCVQnvU3Je1UL7-tgx59tyVSe1Xao" />
+                        </div>
+                    </div>
+                    <div class="space-y-stack-md">
+                        <div class="aspect-[3/4] bg-surface rounded-xl overflow-hidden soft-glow-shadow">
+                            <img class="w-full h-full object-cover"
+                                data-alt="A group of aspiring female leaders engaged in a collaborative workshop, with clean white walls and a sophisticated corporate aesthetic using a lavender and gold color scheme"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAM8g_Fw8CvlRiskns3UJ992RtmV0quPoPuEwvbDKqdngK1JlQn-x-FdvBZ4vyJdbZCkQ63yP0dinfVF9uKZj9en5QRPbf2DKLS_B_mGUDkjQ-ouQbQV4S6OnC8gIr2GmQXFLfjFIAXPZbXfbxHl8BmSJPJGfkurnOOjky-BuBWLNTpo9RjZQDViAB3GI9HeV4AL90ZoS3aKw2JrcGtKpMtnd8a2FY-ufa8mm2UTB2rY-QfcEvknywjdS4ZFp3wQm06TXGKwpK4Uuw" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Impact Section (Bento Grid Style) -->
+    <section class="py-section-padding max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop" id="impact">
+        <div class="text-center mb-stack-lg reveal">
+            <h2 class="font-headline-lg text-headline-lg text-primary mb-stack-sm">Driving Real Impact</h2>
+            <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Our structured pathways
+                ensure every participant moves from beginner to authority.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter reveal">
+            <!-- Mentorship Card -->
+            <div class="group bg-surface border border-outline/10 p-stack-lg rounded-xl soft-glow-shadow hover-lift">
+                <div
+                    class="w-12 h-12 rounded-full bg-primary/5 flex items-center justify-center text-primary mb-stack-md group-hover:bg-primary group-hover:text-on-primary transition-all duration-300">
+                    <span class="material-symbols-outlined">diversity_3</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md text-primary mb-stack-sm">Mentorship</h3>
+                <p class="font-body-md text-body-md text-on-surface-variant">One-on-one guidance from industry veterans
+                    who have walked the path you are just starting.</p>
+            </div>
+            <!-- Workshops Card -->
+            <div class="group bg-surface border border-outline/10 p-stack-lg rounded-xl soft-glow-shadow hover-lift">
+                <div
+                    class="w-12 h-12 rounded-full bg-primary/5 flex items-center justify-center text-primary mb-stack-md group-hover:bg-primary group-hover:text-on-primary transition-all duration-300">
+                    <span class="material-symbols-outlined" data-weight="fill">school</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md text-primary mb-stack-sm">Workshops</h3>
+                <p class="font-body-md text-body-md text-on-surface-variant">Immersive, skill-based intensives designed
+                    to build a competitive edge in modern industries.</p>
+            </div>
+            <!-- Job Placements Card -->
+            <div class="group bg-surface border border-outline/10 p-stack-lg rounded-xl soft-glow-shadow hover-lift">
+                <div
+                    class="w-12 h-12 rounded-full bg-primary/5 flex items-center justify-center text-primary mb-stack-md group-hover:bg-primary group-hover:text-on-primary transition-all duration-300">
+                    <span class="material-symbols-outlined">work</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md text-primary mb-stack-sm">Job Placements</h3>
+                <p class="font-body-md text-body-md text-on-surface-variant">Direct pipelines to partner organizations
+                    looking for the next generation of exceptional talent.</p>
+            </div>
+        </div>
+    </section>
+    <!-- CTA Section -->
+    <section class="py-section-padding px-margin-mobile md:px-margin-desktop">
+        <div class="max-w-container-max mx-auto bg-primary rounded-xl overflow-hidden relative reveal">
+            <!-- Abstract background pattern -->
+            <div class="absolute inset-0 opacity-10 pointer-events-none">
+                <div
+                    class="absolute top-0 right-0 w-96 h-96 bg-white rounded-full blur-3xl -translate-y-1/2 translate-x-1/2">
+                </div>
+                <div
+                    class="absolute bottom-0 left-0 w-64 h-64 bg-secondary-container rounded-full blur-2xl translate-y-1/2 -translate-x-1/2">
+                </div>
+            </div>
+            <div class="relative z-10 py-20 px-10 text-center">
+                <h2 class="font-headline-xl text-headline-xl text-on-primary mb-stack-md">Ready to Change Your Future?
+                </h2>
+                <p class="font-body-lg text-body-lg text-on-primary/80 mb-stack-lg max-w-2xl mx-auto">
+                    Join our community of thousands of women who are rewriting the rules of leadership. Whether as a
+                    student or a mentor, your place is here.
+                </p>
+                <button
+                    class="bg-secondary-container text-on-secondary-fixed font-label-bold text-label-bold px-12 py-5 rounded-full hover-lift transition-all shadow-xl shadow-black/20">
+                    Join Us Today
+                </button>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="bg-tertiary text-on-tertiary py-section-padding">
+        <div class="max-w-container-max mx-auto px-margin-desktop">
+            <div
+                class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-on-tertiary/10 pb-stack-lg mb-stack-lg">
+                <div class="mb-stack-lg md:mb-0">
+                    <h2 class="font-headline-md text-headline-md text-on-tertiary mb-2">Queens Of Change</h2>
+                    <p class="font-body-md text-body-md text-on-tertiary/60 max-w-xs">Empowering the next generation of
+                        female leaders through excellence and mentorship.</p>
+                </div>
+                <div class="flex flex-wrap gap-stack-lg">
+                    <a class="font-body-md text-body-md text-on-tertiary/80 hover:text-secondary transition-colors"
+                        href="#">Privacy Policy</a>
+                    <a class="font-body-md text-body-md text-on-tertiary/80 hover:text-secondary transition-colors"
+                        href="#">Terms of Service</a>
+                    <a class="font-body-md text-body-md text-on-tertiary/80 hover:text-secondary transition-colors"
+                        href="#">Contact Us</a>
+                    <a class="font-body-md text-body-md text-on-tertiary/80 hover:text-secondary transition-colors"
+                        href="#">Careers</a>
+                </div>
+            </div>
+            <div class="flex flex-col md:flex-row justify-between items-center gap-stack-md">
+                <p class="font-body-md text-body-md text-on-tertiary/60">
+                    © 2024 Queens Of Change Foundation. Empowering the next generation of female leaders.
+                </p>
+                <div class="flex gap-stack-md">
+                    <a class="w-10 h-10 rounded-full border border-on-tertiary/20 flex items-center justify-center hover:bg-secondary-container hover:text-on-secondary-fixed transition-all"
+                        href="#">
+                        <span class="material-symbols-outlined">language</span>
+                    </a>
+                    <a class="w-10 h-10 rounded-full border border-on-tertiary/20 flex items-center justify-center hover:bg-secondary-container hover:text-on-secondary-fixed transition-all"
+                        href="#">
+                        <span class="material-symbols-outlined">person</span>
+                    </a>
+                    <a class="w-10 h-10 rounded-full border border-on-tertiary/20 flex items-center justify-center hover:bg-secondary-container hover:text-on-secondary-fixed transition-all"
+                        href="#">
+                        <span class="material-symbols-outlined">share</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script>
+        // Simple Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Interaction for buttons
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('mousedown', () => btn.classList.add('scale-95'));
+            btn.addEventListener('mouseup', () => btn.classList.remove('scale-95'));
+            btn.addEventListener('mouseleave', () => btn.classList.remove('scale-95'));
+        });
+
+        // Dark Mode Controller with 3D Torch Widget
+        const themeToggle = document.getElementById('dark-mode-toggle');
+        const torchText = document.querySelector('.torch-toggle .simple-text');
+        
+        const applyTheme = (theme) => {
+            if (theme === 'dark') {
+                document.documentElement.classList.add('dark');
+                if (themeToggle) themeToggle.checked = true;
+                if (torchText) torchText.textContent = "Dark Mode";
+            } else {
+                document.documentElement.classList.remove('dark');
+                if (themeToggle) themeToggle.checked = false;
+                if (torchText) torchText.textContent = "Light Mode";
+            }
+        };
+
+        // Determine starting theme
+        const savedTheme = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const initialTheme = savedTheme ? savedTheme : (prefersDark ? 'dark' : 'light');
+        applyTheme(initialTheme);
+
+        if (themeToggle) {
+            themeToggle.addEventListener('change', (e) => {
+                const targetTheme = e.target.checked ? 'dark' : 'light';
+                applyTheme(targetTheme);
+                localStorage.setItem('theme', targetTheme);
+            });
+        }
+    </script>
+</body>
+
+</html>
